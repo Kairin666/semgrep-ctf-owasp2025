@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="semgrep-ctf-owasp2025">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1f26"/>
+      <stop offset="55%" stop-color="#0f2f38"/>
+      <stop offset="100%" stop-color="#13263d"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,210,206,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#acc)"/>
+  <circle cx="1060" cy="130" r="140" fill="#b45309" opacity="0.14"/>
+  <circle cx="1120" cy="60" r="75" fill="#0f766e" opacity="0.18"/>
+  <rect x="56" y="46" width="188" height="30" rx="15" fill="rgba(20,184,166,0.16)" stroke="rgba(94,234,212,0.45)"/>
+  <text x="150" y="66" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700" fill="#99f6e4" text-anchor="middle" letter-spacing="1.2">OWASP TOP 10:2025</text>
+  <text x="56" y="132" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="48" font-weight="800" fill="#f8fafc" letter-spacing="-1">semgrep-ctf-owasp2025</text>
+  <text x="56" y="172" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="21" fill="#cbd5e1">Low-noise Semgrep rules aligned with OWASP Top 10:2025</text>
+  <rect x="56" y="196" width="690" height="36" rx="8" fill="rgba(15,23,42,0.55)" stroke="rgba(148,163,184,0.28)"/>
+  <text x="74" y="219" font-family="ui-monospace,Consolas,monospace" font-size="13.5" fill="#5eead4">35 Rules · All A01-A10 · 7 Languages · Bad/Good Fixtures & Fixes</text>
+  <text x="1144" y="220" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#94a3b8" text-anchor="end">v0.3.0 · MIT · Zero Deps</text>
+</svg>
