@@ -1,0 +1,76 @@
+rules:
+  - id: owasp2025-a01-py-open-redirect
+    languages: [python]
+    severity: WARNING
+    message: "Unvalidated redirect target from request parameter (OWASP A01:2025 / CWE-601)."
+    metadata:
+      owasp: "A01:2025"
+      cwe: "CWE-601"
+      category: "security"
+    pattern-either:
+      - pattern: redirect(request.args[...])
+      - pattern: redirect(request.args.get(...))
+
+  - id: owasp2025-a01-go-ssrf-http-get
+    languages: [go]
+    severity: ERROR
+    message: "HTTP request built directly from user query value (OWASP A01:2025 / CWE-918)."
+    metadata:
+      owasp: "A01:2025"
+      cwe: "CWE-918"
+      category: "security"
+    pattern: http.Get($R.URL.Query().Get(...))
+
+  - id: owasp2025-a02-py-tls-verify-false
+    languages: [python]
+    severity: ERROR
+    message: "TLS certificate verification disabled (`verify=False`) (OWASP A02:2025 / CWE-295)."
+    metadata:
+      owasp: "A02:2025"
+      cwe: "CWE-295"
+      category: "security"
+    pattern-either:
+      - pattern: requests.get(..., verify=False, ...)
+      - pattern: requests.post(..., verify=False, ...)
+
+  - id: owasp2025-a02-js-cookie-insecure
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Cookie explicitly disables `httpOnly` or `secure` flag (OWASP A02:2025 / CWE-614)."
+    metadata:
+      owasp: "A02:2025"
+      cwe: "CWE-614"
+      category: "security"
+    pattern-either:
+      - pattern: res.cookie($NAME, $VAL, {..., httpOnly: false})
+      - pattern: res.cookie($NAME, $VAL, {..., secure: false})
+
+  - id: owasp2025-a02-docker-user-root
+    languages: [dockerfile]
+    severity: WARNING
+    message: "Container explicitly switches to `USER root` (OWASP A02:2025 / CWE-250)."
+    metadata:
+      owasp: "A02:2025"
+      cwe: "CWE-250"
+      category: "security"
+    pattern: USER root
+
+  - id: owasp2025-a03-docker-curl-pipe-sh
+    languages: [dockerfile]
+    severity: WARNING
+    message: "Piping remote script directly into a shell without integrity verification (OWASP A03:2025 / CWE-829)."
+    metadata:
+      owasp: "A03:2025"
+      cwe: "CWE-829"
+      category: "security"
+    pattern-regex: "(curl|wget)\\s+[^\\n|]+\\|\\s*(sh|bash)"
+
+  - id: owasp2025-a03-html-cdn-no-sri
+    languages: [html]
+    severity: INFO
+    message: "External CDN script tag missing Subresource Integrity (`integrity=`) (OWASP A03:2025 / CWE-353)."
+    metadata:
+      owasp: "A03:2025"
+      cwe: "CWE-353"
+      category: "security"
+    pattern-regex: "<script[^>]+src=[\"']https://(?![^>]*integrity=)[^>]+>"

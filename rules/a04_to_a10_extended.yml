@@ -1,0 +1,114 @@
+rules:
+  - id: owasp2025-a04-py-aes-ecb
+    languages: [python]
+    severity: ERROR
+    message: "AES ECB mode leaks plaintext block equality; use AES-GCM (OWASP A04:2025 / CWE-327)."
+    metadata:
+      owasp: "A04:2025"
+      cwe: "CWE-327"
+      category: "security"
+    pattern: AES.new($KEY, AES.MODE_ECB)
+
+  - id: owasp2025-a04-go-weak-tls
+    languages: [go]
+    severity: ERROR
+    message: "Insecure TLS verification skip (`InsecureSkipVerify: true`) (OWASP A04:2025 / CWE-295)."
+    metadata:
+      owasp: "A04:2025"
+      cwe: "CWE-295"
+      category: "security"
+    pattern: "tls.Config{..., InsecureSkipVerify: true}"
+
+  - id: owasp2025-a05-js-innerhtml-xss
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Direct assignment to `innerHTML` risks DOM XSS (OWASP A05:2025 / CWE-79)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-79"
+      category: "security"
+    pattern: $EL.innerHTML = $VAL
+
+  - id: owasp2025-a05-py-xml-etree-xxe
+    languages: [python]
+    severity: WARNING
+    message: "Consider `defusedxml` when parsing untrusted XML (OWASP A05:2025 / CWE-611)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-611"
+      category: "security"
+    pattern-either:
+      - pattern: xml.etree.ElementTree.fromstring(...)
+      - pattern: xml.etree.ElementTree.parse(...)
+
+  - id: owasp2025-a05-go-sql-sprintf
+    languages: [go]
+    severity: ERROR
+    message: "SQL query built via fmt.Sprintf; use bound placeholders (OWASP A05:2025 / CWE-89)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-89"
+      category: "security"
+    pattern: $DB.Query(fmt.Sprintf(...))
+
+  - id: owasp2025-a06-py-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: "Dynamic eval()/exec() violates safe code-data separation (OWASP A06:2025 / CWE-95)."
+    metadata:
+      owasp: "A06:2025"
+      cwe: "CWE-95"
+      category: "security"
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: owasp2025-a07-py-timing-compare
+    languages: [python]
+    severity: INFO
+    message: "Use `hmac.compare_digest()` instead of `==` for secrets/tokens (OWASP A07:2025 / CWE-208)."
+    metadata:
+      owasp: "A07:2025"
+      cwe: "CWE-208"
+      category: "security"
+    pattern-regex: "if\\s+(token|signature|sig|hmac|api_key)\\s*==\\s*"
+
+  - id: owasp2025-a08-py-marshal-loads
+    languages: [python]
+    severity: ERROR
+    message: "Avoid `marshal.loads` on untrusted bytes (OWASP A08:2025 / CWE-502)."
+    metadata:
+      owasp: "A08:2025"
+      cwe: "CWE-502"
+      category: "security"
+    pattern: marshal.loads(...)
+
+  - id: owasp2025-a08-java-object-input-stream
+    languages: [java]
+    severity: ERROR
+    message: "Unsafe Java deserialization via ObjectInputStream.readObject() (OWASP A08:2025 / CWE-502)."
+    metadata:
+      owasp: "A08:2025"
+      cwe: "CWE-502"
+      category: "security"
+    pattern: $OIS.readObject()
+
+  - id: owasp2025-a09-py-log-password
+    languages: [python]
+    severity: WARNING
+    message: "Potential secret/password written directly to application logs (OWASP A09:2025 / CWE-532)."
+    metadata:
+      owasp: "A09:2025"
+      cwe: "CWE-532"
+      category: "security"
+    pattern-regex: "logger\\.(info|debug|warning|error)\\(.*(password|secret|api_key|token)"
+
+  - id: owasp2025-a10-py-traceback-return
+    languages: [python]
+    severity: WARNING
+    message: "Raw traceback returned to client risks internal disclosure (OWASP A10:2025 / CWE-209)."
+    metadata:
+      owasp: "A10:2025"
+      cwe: "CWE-209"
+      category: "security"
+    pattern: return traceback.format_exc()
