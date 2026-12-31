@@ -1,0 +1,62 @@
+rules:
+  - id: owasp2025-a05-py-sqli-format
+    languages: [python]
+    severity: ERROR
+    message: "String-formatted SQL query; use parameterized queries (OWASP A05:2025 / CWE-89)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-89"
+      category: "security"
+    pattern-either:
+      - pattern: $CUR.execute(f"...")
+      - pattern: $CUR.execute("..." % ...)
+      - pattern: $CUR.execute("...".format(...))
+
+  - id: owasp2025-a05-py-ssti-template-string
+    languages: [python]
+    severity: ERROR
+    message: "Dynamic render_template_string with user input risks SSTI (OWASP A05:2025 / CWE-1336)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-1336"
+      category: "security"
+    pattern-either:
+      - pattern: render_template_string(request.args[...], ...)
+      - pattern: render_template_string(f"...", ...)
+
+  - id: owasp2025-a05-py-cmdi-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "Subprocess invoked with shell=True; pass argument list with shell=False (OWASP A05:2025 / CWE-78)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-78"
+      category: "security"
+    pattern-either:
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: subprocess.Popen(..., shell=True, ...)
+      - pattern: os.system(...)
+
+  - id: owasp2025-a05-go-exec-shell
+    languages: [go]
+    severity: ERROR
+    message: "Shell invocation via exec.Command may allow command injection (OWASP A05:2025 / CWE-78)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-78"
+      category: "security"
+    pattern-either:
+      - pattern: exec.Command("sh", "-c", $CMD)
+      - pattern: exec.Command("bash", "-c", $CMD)
+
+  - id: owasp2025-a05-js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Dynamic eval/child_process.exec detected (OWASP A05:2025 / CWE-95)."
+    metadata:
+      owasp: "A05:2025"
+      cwe: "CWE-95"
+      category: "security"
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: child_process.exec($X, ...)

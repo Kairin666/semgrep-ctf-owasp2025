@@ -1,0 +1,37 @@
+rules:
+  - id: owasp2025-a01-py-ssrf-requests
+    languages: [python]
+    severity: ERROR
+    message: "User-controlled URL passed to requests without allowlist or IP validation (OWASP A01:2025 / CWE-918)."
+    metadata:
+      owasp: "A01:2025"
+      cwe: "CWE-918"
+      category: "security"
+    pattern-either:
+      - pattern: requests.get(request.args[...], ...)
+      - pattern: requests.get(request.args.get(...), ...)
+      - pattern: requests.post(request.json[...], ...)
+
+  - id: owasp2025-a01-py-path-traversal
+    languages: [python]
+    severity: ERROR
+    message: "Potential path traversal using unvalidated request input in open() (OWASP A01:2025 / CWE-22)."
+    metadata:
+      owasp: "A01:2025"
+      cwe: "CWE-22"
+      category: "security"
+    pattern-either:
+      - pattern: open(os.path.join($BASE, request.args[...]), ...)
+      - pattern: open(request.args.get(...), ...)
+
+  - id: owasp2025-a01-js-ssrf-fetch
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "User-controlled URL passed to fetch/axios without allowlist validation (OWASP A01:2025 / CWE-918)."
+    metadata:
+      owasp: "A01:2025"
+      cwe: "CWE-918"
+      category: "security"
+    pattern-either:
+      - pattern: fetch(req.query.$X, ...)
+      - pattern: axios.get(req.query.$X, ...)

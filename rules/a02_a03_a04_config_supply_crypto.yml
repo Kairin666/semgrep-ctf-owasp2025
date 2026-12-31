@@ -1,0 +1,56 @@
+rules:
+  - id: owasp2025-a02-py-flask-debug
+    languages: [python]
+    severity: WARNING
+    message: "Flask DEBUG mode explicitly enabled (OWASP A02:2025 / CWE-489)."
+    metadata:
+      owasp: "A02:2025"
+      cwe: "CWE-489"
+      category: "security"
+    pattern-either:
+      - pattern: app.run(..., debug=True, ...)
+      - pattern: app.config["DEBUG"] = True
+
+  - id: owasp2025-a02-py-cors-wildcard
+    languages: [python]
+    severity: WARNING
+    message: "Wildcard CORS origin configuration detected (OWASP A02:2025 / CWE-942)."
+    metadata:
+      owasp: "A02:2025"
+      cwe: "CWE-942"
+      category: "security"
+    pattern: CORS($APP, resources={..., "origins": "*"})
+
+  - id: owasp2025-a03-py-pip-unpinned
+    languages: [python]
+    severity: INFO
+    message: "Verify subprocess pip install pins exact versions and hashes (OWASP A03:2025 / CWE-1395)."
+    metadata:
+      owasp: "A03:2025"
+      cwe: "CWE-1395"
+      category: "security"
+    pattern-regex: "pip\\s+install\\s+[a-zA-Z0-9_.-]+(?!==)"
+
+  - id: owasp2025-a04-py-weak-hash
+    languages: [python]
+    severity: WARNING
+    message: "Weak hash algorithm (MD5/SHA-1) detected; avoid for passwords or integrity (OWASP A04:2025 / CWE-327)."
+    metadata:
+      owasp: "A04:2025"
+      cwe: "CWE-327"
+      category: "security"
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+
+  - id: owasp2025-a04-py-insecure-random
+    languages: [python]
+    severity: WARNING
+    message: "Non-cryptographic PRNG used; prefer `secrets` for tokens or nonces (OWASP A04:2025 / CWE-338)."
+    metadata:
+      owasp: "A04:2025"
+      cwe: "CWE-338"
+      category: "security"
+    pattern-either:
+      - pattern: random.randint(...)
+      - pattern: random.choice(...)

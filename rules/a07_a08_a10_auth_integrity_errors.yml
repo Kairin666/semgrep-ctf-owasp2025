@@ -1,0 +1,48 @@
+rules:
+  - id: owasp2025-a07-py-jwt-none-verify
+    languages: [python]
+    severity: ERROR
+    message: "JWT signature verification disabled (OWASP A07:2025 / CWE-347)."
+    metadata:
+      owasp: "A07:2025"
+      cwe: "CWE-347"
+      category: "security"
+    pattern: jwt.decode(..., options={..., "verify_signature": False})
+
+  - id: owasp2025-a08-py-pickle-load
+    languages: [python]
+    severity: ERROR
+    message: "Unsafe pickle deserialization allows arbitrary code execution (OWASP A08:2025 / CWE-502)."
+    metadata:
+      owasp: "A08:2025"
+      cwe: "CWE-502"
+      category: "security"
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+
+  - id: owasp2025-a08-py-yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: "Use yaml.safe_load() instead of yaml.load() (OWASP A08:2025 / CWE-502)."
+    metadata:
+      owasp: "A08:2025"
+      cwe: "CWE-502"
+      category: "security"
+    pattern-either:
+      - pattern: yaml.load($X)
+      - pattern: yaml.load($X, Loader=yaml.Loader)
+
+  - id: owasp2025-a10-py-bare-except-pass
+    languages: [python]
+    severity: INFO
+    message: "Silent bare except swallows unexpected security/runtime failures (OWASP A10:2025 / CWE-755)."
+    metadata:
+      owasp: "A10:2025"
+      cwe: "CWE-755"
+      category: "security"
+    pattern: |
+      try:
+          ...
+      except:
+          pass
